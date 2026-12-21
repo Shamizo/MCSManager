@@ -1,0 +1,766 @@
+/* 顶栏 MENU 控件（旧版实现）兼容兜底
+ * 旧版/新版顶栏菜单均为 antd a-drawer(placement="top", title="MENU", 默认高度 378px)。
+ * antd 4.0.7 运行时生成的定位样式依赖 :where() 与 inset 简写，
+ * 旧手机浏览器不支持会导致抽屉退化成文档流块（无遮罩、无 fixed）。
+ * 这里只做定位/默认样式的显式兜底，外观完全按旧版 antd 默认与旧版
+ * AppHeader 的 .phone-menu / .phone-menu-btn 规则，不额外加圆角或放大字号。
+ */
+.ant-drawer-top {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  z-index: 1000 !important;
+  pointer-events: none !important;
+}
+.ant-drawer-top > * {
+  pointer-events: auto;
+}
+.ant-drawer-top .ant-drawer-mask {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  pointer-events: auto !important;
+}
+/* 保留 antd 给 wrapper 写入的默认高度（378px），不要拉成整屏 */
+.ant-drawer-top .ant-drawer-content-wrapper {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  transform: translateY(-100%);
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow:
+    0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05) !important;
+}
+.ant-drawer-top.ant-drawer-open .ant-drawer-content-wrapper {
+  transform: translateY(0);
+  animation: mcsm-drawer-top-in 0.3s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.ant-drawer-top .ant-drawer-content-wrapper.ant-drawer-panel-motion-top-leave,
+.ant-drawer-top .ant-drawer-content-wrapper.ant-drawer-panel-motion-top-leave-active {
+  animation: mcsm-drawer-top-out 0.3s cubic-bezier(0.23, 1, 0.32, 1) both !important;
+  transition: none !important;
+}
+@keyframes mcsm-drawer-top-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes mcsm-drawer-top-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+.ant-drawer-top .ant-drawer-content {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  background: var(--background-color-white, #ffffff) !important;
+}
+.ant-drawer-top .ant-drawer-wrapper-body {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.ant-drawer-top .ant-drawer-header {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  padding: 16px 24px !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  border-bottom: 1px solid rgba(5, 5, 5, 0.06) !important;
+}
+.app-dark-theme .ant-drawer-top .ant-drawer-header {
+  border-bottom-color: rgba(253, 253, 253, 0.12) !important;
+}
+.ant-drawer-top .ant-drawer-header-title {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+.ant-drawer-top .ant-drawer-title {
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  color: rgba(0, 0, 0, 0.88) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+.app-dark-theme .ant-drawer-top .ant-drawer-title {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.ant-drawer-top .ant-drawer-close {
+  display: inline-block !important;
+  margin: 0 12px 0 0 !important;
+  color: rgba(0, 0, 0, 0.45) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  cursor: pointer !important;
+  transition: color 0.2s !important;
+}
+.ant-drawer-top .ant-drawer-close:hover,
+.ant-drawer-top .ant-drawer-close:focus {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.app-dark-theme .ant-drawer-top .ant-drawer-close {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+.app-dark-theme .ant-drawer-top .ant-drawer-close:hover,
+.app-dark-theme .ant-drawer-top .ant-drawer-close:focus {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.ant-drawer-top .ant-drawer-body {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 12px 24px !important;
+  overflow: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.ant-drawer-top .ant-drawer-body::-webkit-scrollbar,
+.ant-drawer-top .ant-drawer-content::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+/* 旧版 AppHeader.vue 中的菜单项样式原样保留 */
+.ant-drawer-top .phone-menu {
+  display: block;
+}
+.ant-drawer-top .phone-menu-btn {
+  padding: 14px 8px !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  border-bottom: 1px solid var(--color-gray-4) !important;
+  color: var(--color-gray-12) !important;
+}
+.ant-drawer-top .phone-menu-btn-active {
+  background-color: rgba(64, 156, 216, 0.12);
+}
+
+/* 主界面滚动修复：新版把 html/body 设为 overflow:hidden 且
+ * .global-app-container 固定 100svh，导致移动端页面只能看到一屏、
+ * 无法正常向下滚动到底部。这里在移动端恢复旧版的文档流滚动。 */
+@media (max-width: 992px) {
+  html,
+  body {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  .global-app-container {
+    height: auto !important;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  /* 移动端顶栏用的是 .app-header-content-for-phone，
+   * 桌面版空的 .app-header-wrapper 仍 fixed 在顶部并带 1px 边框，会露出一条横线 */
+  .app-header-wrapper {
+    display: none !important;
+  }
+}
+
+/* 移动端悬浮侧边栏（右下角/侧边悬浮按钮）默认关闭，
+ * 仅当设置/外观 中开启（写入 layout 配置 theme.mobileSidebar=true）后才显示。 */
+body:not(.mcsm-mobile-sidebar-enabled) .fab-container,
+body:not(.mcsm-mobile-sidebar-enabled) .fab-backdrop {
+  display: none !important;
+}
+
+/* 设置/外观 中注入的“移动端悬浮侧边栏”开关，沿用面板主题变量 */
+.mcsm-mobile-sidebar-setting {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 0 24px !important;
+  text-align: left;
+}
+.mcsm-mobile-sidebar-title {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-gray-12, inherit);
+}
+.mcsm-mobile-sidebar-desc {
+  margin-bottom: 12px;
+  color: var(--color-gray-7, rgba(128, 128, 128, 0.9));
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mcsm-mobile-sidebar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 32px;
+}
+.mcsm-mobile-sidebar-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: var(--color-gray-5, #bfbfbf);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mcsm-mobile-sidebar-switch.is-on {
+  background: var(--color-blue-6, #1677ff);
+}
+.mcsm-mobile-sidebar-switch:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.mcsm-mobile-sidebar-switch-handle {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+.mcsm-mobile-sidebar-switch.is-on .mcsm-mobile-sidebar-switch-handle {
+  transform: translateX(22px);
+}
+.mcsm-mobile-sidebar-state {
+  font-size: 14px;
+  color: var(--color-gray-11, inherit);
+}
+.mcsm-mobile-sidebar-msg {
+  font-size: 13px;
+  color: var(--color-gray-7, inherit);
+}
+.mcsm-mobile-sidebar-msg--error {
+  color: var(--color-red-6, #ff4d4f);
+}
+
+/* 设置 -> 自动更新：自动更新功能开关、二次确认、双版本对比、更新按钮置灰 */
+.mcsm-au-panel {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 28px;
+  padding: 16px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.05);
+  color: var(--color-gray-12, inherit);
+  text-align: left;
+}
+.mcsm-au-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mcsm-au-head-text {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.mcsm-au-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-gray-12, inherit);
+}
+.mcsm-au-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-gray-7, rgba(128, 128, 128, 0.95));
+}
+.mcsm-au-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-height: 32px;
+}
+.mcsm-au-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: var(--color-gray-5, #bfbfbf);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mcsm-au-switch.is-on {
+  background: var(--color-blue-6, #1677ff);
+}
+.mcsm-au-switch:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.mcsm-au-switch-handle {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+.mcsm-au-switch.is-on .mcsm-au-switch-handle {
+  transform: translateX(22px);
+}
+.mcsm-au-state {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-gray-11, inherit);
+}
+.mcsm-au-state.is-on {
+  color: var(--color-blue-6, #1677ff);
+}
+.mcsm-au-warning {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 77, 79, 0.4);
+  border-radius: 6px;
+  background: rgba(255, 77, 79, 0.08);
+  color: var(--color-red-6, #cf1322);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.mcsm-au-hint {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-gray-7, rgba(128, 128, 128, 0.95));
+}
+.mcsm-au-hint.is-on {
+  color: var(--color-blue-6, #1677ff);
+}
+.mcsm-au-compare {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(128, 128, 128, 0.3);
+}
+.mcsm-au-compare-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.mcsm-au-compare-title {
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-gray-11, inherit);
+}
+.mcsm-au-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--color-gray-5, #d9d9d9);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-gray-11, inherit);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.mcsm-au-refresh-btn:hover {
+  color: var(--color-blue-6, #1677ff);
+  border-color: var(--color-blue-6, #1677ff);
+}
+.mcsm-au-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.mcsm-au-refresh-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mcsm-au-refresh-btn.is-loading .mcsm-au-refresh-icon {
+  animation: mcsm-au-spin 0.8s linear infinite;
+}
+@keyframes mcsm-au-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 原“面板更新”摘要区已合并进版本对比栏，隐藏重复内容（保留更新说明） */
+.mcsm-au-orig-panel-item .ant-form-item-control-input-content > h5,
+.mcsm-au-orig-panel-item .ant-form-item-control-input-content > .ant-typography.ant-typography-secondary,
+.mcsm-au-orig-panel-item .ant-form-item-control-input-content > .flex {
+  display: none !important;
+}
+.mcsm-au-orig-empty {
+  display: none !important;
+}
+.mcsm-au-compare-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+.mcsm-au-version-card {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-radius: 6px;
+  background: rgba(128, 128, 128, 0.06);
+  box-sizing: border-box;
+}
+.mcsm-au-version-card.has-update {
+  border-color: var(--color-blue-6, #1677ff);
+  background: rgba(22, 119, 255, 0.08);
+}
+.mcsm-au-version-label {
+  margin-bottom: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-gray-7, rgba(128, 128, 128, 0.95));
+}
+.mcsm-au-version-value {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-gray-12, inherit);
+  word-break: break-all;
+}
+.mcsm-au-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-gray-7, rgba(128, 128, 128, 0.95));
+}
+.mcsm-au-compare-status {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-gray-7, rgba(128, 128, 128, 0.95));
+  word-break: break-word;
+}
+.mcsm-au-compare-status.is-ok {
+  color: var(--color-green-6, #389e0d);
+}
+.mcsm-au-compare-status.has-update {
+  color: var(--color-blue-6, #1677ff);
+  font-weight: 500;
+}
+.mcsm-au-compare-status.is-error,
+.mcsm-au-msg--error {
+  color: var(--color-red-6, #cf1322);
+}
+.mcsm-au-msg {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 0;
+}
+.mcsm-au-msg:empty {
+  display: none;
+}
+
+/* 关闭状态下更新按钮置灰、禁用 */
+button.mcsm-au-action-locked,
+button.mcsm-au-action-locked:hover,
+button.mcsm-au-action-locked:focus,
+button.mcsm-au-action-locked:active {
+  background: var(--color-gray-5, #bfbfbf) !important;
+  border-color: var(--color-gray-5, #bfbfbf) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  opacity: 0.55 !important;
+  filter: grayscale(1);
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  pointer-events: auto !important;
+}
+
+/* 开启自动更新的二次确认弹窗 */
+.mcsm-au-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.45);
+}
+.mcsm-au-modal-card {
+  box-sizing: border-box;
+  width: min(460px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 20px 24px;
+  border-radius: 8px;
+  background: var(--background-color-white, #fff);
+  color: var(--color-gray-12, #141414);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.16),
+    0 3px 6px -4px rgba(0, 0, 0, 0.2),
+    0 9px 28px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+.mcsm-au-modal-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-gray-12, #141414);
+}
+.mcsm-au-modal-content {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--color-gray-11, #262626);
+  word-break: break-word;
+}
+.mcsm-au-modal-warning {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 77, 79, 0.4);
+  border-radius: 6px;
+  background: rgba(255, 77, 79, 0.08);
+  color: var(--color-red-6, #cf1322);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.mcsm-au-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.mcsm-au-modal-btn {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.mcsm-au-modal-cancel {
+  border: 1px solid var(--color-gray-5, #d9d9d9);
+  background: transparent;
+  color: var(--color-gray-11, #262626);
+}
+.mcsm-au-modal-cancel:hover {
+  border-color: var(--color-blue-6, #1677ff);
+  color: var(--color-blue-6, #1677ff);
+}
+.mcsm-au-modal-ok {
+  border: 1px solid var(--color-red-6, #cf1322);
+  background: var(--color-red-6, #cf1322);
+  color: #fff;
+}
+.mcsm-au-modal-ok:hover {
+  filter: brightness(1.08);
+}
+.mcsm-au-modal-warning:empty {
+  display: none;
+}
+
+/* 弹窗进出场动画 —— 参数完全复刻本面板 antd Modal 运行时注入的 motion：
+ * 遮罩 ant-fade：时长 motionDurationMid=0.2s，linear，antFadeIn/Out 纯透明度；
+ * 卡片 ant-zoom：时长 0.2s，antZoomIn scale(0.2)→1 + 透明度 / antZoomOut 1→scale(0.2)，
+ * 进场缓动 motionEaseOutQuint，退场缓动 motionEaseInQuint，transform-origin 0% 0%。 */
+@keyframes mcsm-ant-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes mcsm-ant-fade-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes mcsm-ant-zoom-in {
+  0% { transform: scale(0.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes mcsm-ant-zoom-out {
+  0% { transform: scale(1); }
+  100% { transform: scale(0.2); }
+}
+.mcsm-au-modal-mask {
+  animation: mcsm-ant-fade-in 0.2s linear both;
+}
+.mcsm-au-modal-card {
+  transform-origin: 0% 0%;
+  animation: mcsm-ant-zoom-in 0.2s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.mcsm-au-modal-mask.is-leaving {
+  animation: mcsm-ant-fade-out 0.2s linear both;
+  pointer-events: none;
+}
+.mcsm-au-modal-mask.is-leaving .mcsm-au-modal-card {
+  animation: mcsm-ant-zoom-out 0.2s cubic-bezier(0.755, 0.05, 0.855, 0.06) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mcsm-au-modal-mask,
+  .mcsm-au-modal-card,
+  .mcsm-au-modal-mask.is-leaving,
+  .mcsm-au-modal-mask.is-leaving .mcsm-au-modal-card {
+    animation: none;
+  }
+}
+
+/* 在面板自带“更新面板”确认弹窗里追加二次修改版警告 */
+.mcsm-au-modal-warning {
+  word-break: break-word;
+}
+
+
+/* 暗色主题下避免纯黑，使用与面板一致的浅一档深灰表面 */
+.app-dark-theme .mcsm-au-panel {
+  background: var(--background-color-white, #202020);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.app-dark-theme .mcsm-au-version-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.app-dark-theme .mcsm-au-version-card.has-update {
+  border-color: var(--color-blue-6, #1677ff);
+  background: rgba(22, 119, 255, 0.12);
+}
+.app-dark-theme .mcsm-au-modal-card {
+  background: var(--background-color-white, #202020);
+  border: 1px solid var(--color-gray-5, #434343);
+  color: var(--color-gray-12, #fafafa);
+}
+.app-dark-theme .mcsm-au-modal-title {
+  color: var(--color-gray-12, #fafafa);
+}
+.app-dark-theme .mcsm-au-modal-content {
+  color: var(--color-gray-11, #f5f5f5);
+}
+.app-dark-theme .mcsm-au-modal-cancel {
+  border-color: var(--color-gray-5, #434343);
+  color: var(--color-gray-11, #f5f5f5);
+}
+.app-dark-theme .mcsm-au-refresh-btn {
+  border-color: var(--color-gray-5, #434343);
+  color: var(--color-gray-11, #f5f5f5);
+}
+.app-dark-theme .mcsm-au-warning {
+  border-color: rgba(255, 120, 117, 0.45);
+  background: rgba(255, 120, 117, 0.12);
+  color: var(--color-red-5, #ff7875);
+}
+.app-dark-theme .mcsm-au-modal-warning {
+  border-color: rgba(255, 120, 117, 0.45);
+  background: rgba(255, 120, 117, 0.12);
+  color: var(--color-red-5, #ff7875);
+}
+
+@media (max-width: 576px) {
+  .mcsm-au-panel {
+    padding: 12px;
+    margin-bottom: 20px;
+  }
+  .mcsm-au-version-card {
+    padding: 8px 10px;
+  }
+  .mcsm-au-version-value {
+    font-size: 16px;
+  }
+  .mcsm-au-modal-card {
+    padding: 16px 18px;
+  }
+}
+
+/* ===== 实例操作按钮双重兜底：状态置灰样式 ===== */
+button.ant-btn.mcsm-act-guard-locked {
+  filter: grayscale(1);
+  opacity: 0.45;
+  cursor: not-allowed !important;
+}
+button.ant-btn.mcsm-act-guard-locked:hover {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+/* ===== 终端文字允许复制（覆盖触摸模式的 user-select 限制） ===== */
+.xterm, .xterm .xterm-rows, .xterm .xterm-rows > div, .xterm .xterm-screen span, .xterm textarea.xterm-helper-textarea {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+/* ===== 删除确认框：完整文件列表可核查（逐行+滚动防溢出） ===== */
+.ant-modal-confirm .ant-modal-confirm-content {
+  max-height: 40vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* ===== 文件编辑器：默认字号调小（一屏显示更多内容） ===== */
+.ant-modal .cm-editor .cm-content,
+.ant-modal .cm-editor .cm-line {
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+}
+.ant-modal .cm-editor .cm-gutters {
+  font-size: 11px !important;
+}
