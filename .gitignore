@@ -1,0 +1,22 @@
+# 运行时数据（含密码/令牌，绝不提交）
+data/
+data_empty_*/
+logs/
+
+# 依赖与构建产物
+node_modules/
+app.js.map
+dist/
+*.log
+
+# 本地备份
+*.bak
+*.bak-*
+public_*_bak/
+public_*_working/
+*_bak/
+
+# 编辑器/系统
+.DS_Store
+.idea/
+.vscode/
